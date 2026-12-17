@@ -1,9 +1,10 @@
 import AppKit
 import Carbon
+import ServiceManagement
 
 /// Menu bar app: a status item, a global capture shortcut that the user can change,
 /// and the main menu that gives the editor its Undo, Copy, Paste, Save and Zoom shortcuts.
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 	private var statusItem: NSStatusItem!
 	private var hotKey: HotKey!
 	private var shortcut = Shortcut.load()
@@ -30,6 +31,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 		let changeItem = NSMenuItem(title: "Change Shortcut...", action: #selector(changeShortcut), keyEquivalent: "")
 		changeItem.target = self
 		menu.addItem(changeItem)
+		let loginItem = NSMenuItem(title: "Start at Login", action: #selector(toggleStartAtLogin), keyEquivalent: "")
+		loginItem.target = self
+		menu.addItem(loginItem)
 		menu.addItem(.separator())
 		menu.addItem(withTitle: "Quit Snapmark", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 		statusItem.menu = menu
@@ -59,6 +63,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 	@objc func captureFullScreen() {
 		capture.start(.fullScreen)
+	}
+
+	/// Off until the user turns it on: the App Store does not allow starting at login without consent.
+	/// macOS keeps the setting (System Settings > General > Login Items), so it is read each time.
+	@objc private func toggleStartAtLogin() {
+		let service = SMAppService.mainApp
+		do {
+			if service.status == .enabled {
+				try service.unregister()
+			}
+			else {
+				try service.register()
+			}
+			Log.write("start at login: \(service.status == .enabled)")
+		}
+		catch {
+			Log.write("start at login not changed: \(error.localizedDescription)")
+			let alert = NSAlert()
+			alert.messageText = "Start at Login could not be changed"
+			alert.informativeText = "\(error.localizedDescription)\n\nYou can also add or remove Snapmark in System Settings > General > Login Items."
+			alert.window.level = .floating
+			NSApp.activate()
+			alert.runModal()
+		}
+	}
+
+	func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+		if menuItem.action == #selector(toggleStartAtLogin) {
+			menuItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
+		}
+		return true
 	}
 
 	private func showShortcutInMenu() {

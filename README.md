@@ -17,6 +17,22 @@ The first capture asks for Screen Recording permission. Turn Snapmark on in Syst
 Privacy & Security > Screen & System Audio Recording, then quit and reopen it. The app is signed
 ad hoc, so each rebuild counts as a new app: remove the old entry and allow it again.
 
+The app runs in the App Sandbox (`Resources/Snapmark.entitlements`), as the Mac App Store
+requires, so this build behaves like the store one.
+
+### Mac App Store build
+
+`Scripts/package-appstore.sh` builds `build/Snapmark.pkg`, signed for the store, to upload with
+the Transporter app. It needs Xcode, an Apple Distribution and a Mac Installer Distribution
+certificate in the keychain, and a Mac App Store provisioning profile for the app's bundle ID:
+
+```bash
+BUNDLE_ID=com.example.snapmark TEAM_ID=ABCDE12345 PROFILE=~/Downloads/Snapmark.provisionprofile Scripts/package-appstore.sh
+```
+
+Add `VERSION=1.1` to set the version shown in the store, and `BUILD_NUMBER=2` (it must go up
+with every upload).
+
 ## Use
 
 ### Capture
@@ -30,6 +46,8 @@ ad hoc, so each rebuild counts as a new app: remove the old entry and allow it a
 - Esc or right-click cancels.
 - **Change the shortcut:** camera icon > Change Shortcut..., then press the keys you want (at
   least two of Control, Option, Shift and Command, plus a key). It is remembered between launches.
+- **Start at login:** camera icon > Start at Login. It is off until you turn it on, and also
+  shows in System Settings > General > Login Items.
 
 ### Mark up
 
@@ -83,7 +101,9 @@ Exports keep the captured pixels unchanged, at the screen's full resolution, wha
 
 ## If something goes wrong
 
-Snapmark writes each step of a capture to `~/Library/Logs/Snapmark.log`. It records steps, sizes
+Snapmark writes each step of a capture to `Library/Logs/Snapmark.log` inside its sandbox
+container (`~/Library/Containers/local.snapmark/Data/` for a local build, the store bundle ID
+in place of `local.snapmark` for the store one). It records steps, sizes
 and errors only, never what is on the screen or the text read from it. If the app
 quits by itself, macOS keeps a crash report in `~/Library/Logs/DiagnosticReports`, in a file
 whose name starts with `Snapmark`.

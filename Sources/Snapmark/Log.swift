@@ -1,10 +1,16 @@
 import AppKit
 
-/// Appends one line per step to ~/Library/Logs/Snapmark.log so a problem on someone
+/// Appends one line per step to Library/Logs/Snapmark.log so a problem on someone
 /// else's Mac can be diagnosed. Steps and sizes only: never screen content or text.
+/// The app is sandboxed, so that Library is the one inside its container
+/// (~/Library/Containers/<bundle id>/Data/Library), where Logs does not exist at first.
 enum Log {
-	static let url = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
-		.appendingPathComponent("Logs/Snapmark.log")
+	static let url: URL = {
+		let folder = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
+			.appendingPathComponent("Logs", isDirectory: true)
+		try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+		return folder.appendingPathComponent("Snapmark.log")
+	}()
 
 	static func write(_ message: String) {
 		let line = "\(ISO8601DateFormatter().string(from: Date())) \(message)\n"

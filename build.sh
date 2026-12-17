@@ -16,6 +16,7 @@ lipo -create -output "$APP/Contents/MacOS/Snapmark" \
 	.build/x86_64-apple-macosx/release/Snapmark
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
-codesign --force --sign - "$APP"
+# Sandboxed like the App Store build, so both behave the same.
+codesign --force --sign - --entitlements Resources/Snapmark.entitlements "$APP"
 
 echo "Built $APP"
