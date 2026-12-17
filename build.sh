@@ -15,6 +15,10 @@ lipo -create -output "$APP/Contents/MacOS/Snapmark" \
 	.build/arm64-apple-macosx/release/Snapmark \
 	.build/x86_64-apple-macosx/release/Snapmark
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+# Info.plist is shared with Snapmark.xcodeproj, where Xcode fills these in from build settings.
+for PAIR in CFBundleExecutable=Snapmark CFBundleIdentifier=local.snapmark CFBundleShortVersionString=1.0 CFBundleVersion=1; do
+	/usr/libexec/PlistBuddy -c "Set :${PAIR%%=*} ${PAIR#*=}" "$APP/Contents/Info.plist"
+done
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 # Sandboxed like the App Store build, so both behave the same.
 codesign --force --sign - --entitlements Resources/Snapmark.entitlements "$APP"

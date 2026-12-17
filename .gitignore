@@ -5,3 +5,7 @@ build/
 
 # macOS
 .DS_Store
+
+# Xcode
+xcuserdata/
+Signing.local.xcconfig

@@ -20,11 +20,27 @@ ad hoc, so each rebuild counts as a new app: remove the old entry and allow it a
 The app runs in the App Sandbox (`Resources/Snapmark.entitlements`), as the Mac App Store
 requires, so this build behaves like the store one.
 
-### Mac App Store build
+### Sharing it: Mac App Store or direct download
 
-`Scripts/package-appstore.sh` builds `build/Snapmark.pkg`, signed for the store, to upload with
-the Transporter app. It needs Xcode, an Apple Distribution and a Mac Installer Distribution
-certificate in the keychain, and a Mac App Store provisioning profile for the app's bundle ID:
+`Snapmark.xcodeproj` builds the same sources, signed with an Apple Developer account. It needs
+Xcode, signed in to the account (Xcode > Settings > Accounts).
+
+1. Create `Signing.local.xcconfig` next to `Signing.xcconfig` with the app's bundle ID and the
+   account's team ID (see the comment in `Signing.xcconfig`). It is not kept in git.
+2. Open `Snapmark.xcodeproj` and choose Product > Archive.
+3. In the Organizer, choose Distribute App, then:
+   - **App Store Connect** to upload to the Mac App Store. The app record must exist in App
+     Store Connect first, with the same bundle ID.
+   - **Direct Distribution** for a copy signed with a Developer ID and notarised by Apple, to
+     share as a download outside the store.
+
+Xcode creates the certificates and provisioning profile it needs. Raise the build number
+(`CURRENT_PROJECT_VERSION` in the target's build settings) for every upload.
+
+Without the Xcode window, `Scripts/package-appstore.sh` builds `build/Snapmark.pkg`, signed for
+the store, to upload with the Transporter app. It needs an Apple Distribution and a Mac Installer
+Distribution certificate in the keychain, and a Mac App Store provisioning profile for the app's
+bundle ID:
 
 ```bash
 BUNDLE_ID=com.example.snapmark TEAM_ID=ABCDE12345 PROFILE=~/Downloads/Snapmark.provisionprofile Scripts/package-appstore.sh
