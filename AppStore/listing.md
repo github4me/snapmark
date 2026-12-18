@@ -10,7 +10,7 @@ name: replace it throughout if the store name changes.
 | Field | Value |
 |---|---|
 | Platform | macOS |
-| Name | Inkshot (30 characters at most; must be unique on the store) |
+| Name | Inkshot: Screenshot Markup (plain "Inkshot" is held by another developer's record) |
 | Primary language | English (Australia) |
 | Bundle ID | The one registered for the app (it is in `Signing.local.xcconfig`) |
 | SKU | inkshot-mac-1 |
@@ -20,7 +20,7 @@ name: replace it throughout if the store name changes.
 
 | Field | Value |
 |---|---|
-| Subtitle | Screenshot, mark up, share |
+| Subtitle | Capture, annotate and share |
 | Primary category | Productivity |
 | Secondary category | Utilities |
 | Content rights | Does not contain, show or access third-party content |
