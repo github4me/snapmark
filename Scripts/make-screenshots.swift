@@ -4,7 +4,7 @@
 // through the app's own model, over a made-up sample picture. Only the sample picture, the
 // background and the caption are drawn here. Run from the project folder:
 //
-//   swiftc -O -o /tmp/make-screenshots $(ls Sources/Snapmark/*.swift | grep -v main.swift) Scripts/make-screenshots.swift
+//   swiftc -O -o /tmp/make-screenshots $(ls Sources/Inkshot/*.swift | grep -v main.swift) Scripts/make-screenshots.swift
 //   /tmp/make-screenshots AppStore/screenshots
 
 import AppKit

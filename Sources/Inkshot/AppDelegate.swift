@@ -18,7 +18,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 		NSColorPanel.shared.showsAlpha = true
 
 		statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-		statusItem.button?.image = NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "Snapmark")
+		statusItem.button?.image = NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "Inkshot")
 
 		let menu = NSMenu()
 		captureItem.target = self
@@ -35,7 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 		loginItem.target = self
 		menu.addItem(loginItem)
 		menu.addItem(.separator())
-		menu.addItem(withTitle: "Quit Snapmark", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+		menu.addItem(withTitle: "Quit Inkshot", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 		statusItem.menu = menu
 
 		hotKey = HotKey { [weak self] in
@@ -82,7 +82,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 			Log.write("start at login not changed: \(error.localizedDescription)")
 			let alert = NSAlert()
 			alert.messageText = "Start at Login could not be changed"
-			alert.informativeText = "\(error.localizedDescription)\n\nYou can also add or remove Snapmark in System Settings > General > Login Items."
+			alert.informativeText = "\(error.localizedDescription)\n\nYou can also add or remove Inkshot in System Settings > General > Login Items."
 			alert.window.level = .floating
 			NSApp.activate()
 			alert.runModal()
@@ -160,7 +160,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 			appMenu.addItem(item)
 		}
 		appMenu.addItem(.separator())
-		appMenu.addItem(withTitle: "Quit Snapmark", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+		appMenu.addItem(withTitle: "Quit Inkshot", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 		main.addItem(submenuItem(appMenu))
 
 		let fileMenu = NSMenu(title: "File")

@@ -261,7 +261,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate, NSComb
 
 	private func updateTitle() {
 		let size = canvas.pixelSize
-		var title = "Snapmark  \(size.width) × \(size.height)"
+		var title = "Inkshot  \(size.width) × \(size.height)"
 		let percent = Int((canvas.zoom * 100).rounded())
 		if percent != 100 {
 			title += "  \(percent)%"

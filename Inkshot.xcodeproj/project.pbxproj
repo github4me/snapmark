@@ -11,17 +11,17 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		5A0000000000000000000001 /* Snapmark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Snapmark.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A0000000000000000000001 /* Inkshot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Inkshot.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A0000000000000000000003 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		5A0000000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		5A0000000000000000000005 /* Snapmark.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Snapmark.entitlements; sourceTree = "<group>"; };
+		5A0000000000000000000005 /* Inkshot.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Inkshot.entitlements; sourceTree = "<group>"; };
 		5A0000000000000000000006 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		5A0000000000000000000002 /* Snapmark */ = {
+		5A0000000000000000000002 /* Inkshot */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Snapmark;
+			path = Inkshot;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -50,7 +50,7 @@
 		5A0000000000000000000008 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				5A0000000000000000000002 /* Snapmark */,
+				5A0000000000000000000002 /* Inkshot */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -60,7 +60,7 @@
 			children = (
 				5A0000000000000000000003 /* AppIcon.icns */,
 				5A0000000000000000000004 /* Info.plist */,
-				5A0000000000000000000005 /* Snapmark.entitlements */,
+				5A0000000000000000000005 /* Inkshot.entitlements */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -68,7 +68,7 @@
 		5A000000000000000000000A /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5A0000000000000000000001 /* Snapmark.app */,
+				5A0000000000000000000001 /* Inkshot.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -76,9 +76,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		5A000000000000000000000C /* Snapmark */ = {
+		5A000000000000000000000C /* Inkshot */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5A0000000000000000000016 /* Build configuration list for PBXNativeTarget "Snapmark" */;
+			buildConfigurationList = 5A0000000000000000000016 /* Build configuration list for PBXNativeTarget "Inkshot" */;
 			buildPhases = (
 				5A000000000000000000000D /* Sources */,
 				5A000000000000000000000B /* Frameworks */,
@@ -89,11 +89,11 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				5A0000000000000000000002 /* Snapmark */,
+				5A0000000000000000000002 /* Inkshot */,
 			);
-			name = Snapmark;
-			productName = Snapmark;
-			productReference = 5A0000000000000000000001 /* Snapmark.app */;
+			name = Inkshot;
+			productName = Inkshot;
+			productReference = 5A0000000000000000000001 /* Inkshot.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -111,7 +111,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 5A0000000000000000000015 /* Build configuration list for PBXProject "Snapmark" */;
+			buildConfigurationList = 5A0000000000000000000015 /* Build configuration list for PBXProject "Inkshot" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -125,7 +125,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				5A000000000000000000000C /* Snapmark */,
+				5A000000000000000000000C /* Inkshot */,
 			);
 		};
 /* End PBXProject section */
@@ -191,7 +191,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 5A0000000000000000000006 /* Signing.xcconfig */;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Resources/Snapmark.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Resources/Inkshot.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -212,7 +212,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 5A0000000000000000000006 /* Signing.xcconfig */;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Resources/Snapmark.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Resources/Inkshot.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -232,7 +232,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		5A0000000000000000000015 /* Build configuration list for PBXProject "Snapmark" */ = {
+		5A0000000000000000000015 /* Build configuration list for PBXProject "Inkshot" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5A0000000000000000000011 /* Debug */,
@@ -241,7 +241,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5A0000000000000000000016 /* Build configuration list for PBXNativeTarget "Snapmark" */ = {
+		5A0000000000000000000016 /* Build configuration list for PBXNativeTarget "Inkshot" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5A0000000000000000000013 /* Debug */,

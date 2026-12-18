@@ -2,9 +2,9 @@
 import PackageDescription
 
 let package = Package(
-	name: "Snapmark",
+	name: "Inkshot",
 	platforms: [.macOS(.v14)],
 	targets: [
-		.executableTarget(name: "Snapmark", path: "Sources/Snapmark")
+		.executableTarget(name: "Inkshot", path: "Sources/Inkshot")
 	]
 )

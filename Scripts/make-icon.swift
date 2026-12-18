@@ -1,4 +1,4 @@
-// Draws the Snapmark icon and writes Resources/AppIcon.icns.
+// Draws the Inkshot icon and writes Resources/AppIcon.icns.
 // Run from the project folder: swift Scripts/make-icon.swift
 import AppKit
 
@@ -55,7 +55,7 @@ func drawIcon(size: Int) -> Data {
 }
 
 let fm = FileManager.default
-let iconset = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("Snapmark.iconset")
+let iconset = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("Inkshot.iconset")
 try? fm.removeItem(at: iconset)
 try fm.createDirectory(at: iconset, withIntermediateDirectories: true)
 for points in [16, 32, 128, 256, 512] {

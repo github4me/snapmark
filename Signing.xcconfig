@@ -1,13 +1,13 @@
-// Signing settings for Snapmark.xcodeproj.
+// Signing settings for Inkshot.xcodeproj.
 //
 // These defaults build an app that runs on this Mac only. To sign for the Mac App Store or
 // for direct download, create Signing.local.xcconfig next to this file (it is not kept in
 // git) and set the two values there, for example:
 //
-//   PRODUCT_BUNDLE_IDENTIFIER = com.example.snapmark
+//   PRODUCT_BUNDLE_IDENTIFIER = com.example.inkshot
 //   DEVELOPMENT_TEAM = ABCDE12345
 
-PRODUCT_BUNDLE_IDENTIFIER = local.snapmark
+PRODUCT_BUNDLE_IDENTIFIER = local.inkshot
 DEVELOPMENT_TEAM =
 
 #include? "Signing.local.xcconfig"

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Snapmark.app into ./build and signs it ad hoc.
+# Builds Inkshot.app into ./build and signs it ad hoc.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -8,19 +8,19 @@ for ARCH in arm64 x86_64; do
 	swift build -c release --triple "$ARCH-apple-macosx14.0"
 done
 
-APP=build/Snapmark.app
+APP=build/Inkshot.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-lipo -create -output "$APP/Contents/MacOS/Snapmark" \
-	.build/arm64-apple-macosx/release/Snapmark \
-	.build/x86_64-apple-macosx/release/Snapmark
+lipo -create -output "$APP/Contents/MacOS/Inkshot" \
+	.build/arm64-apple-macosx/release/Inkshot \
+	.build/x86_64-apple-macosx/release/Inkshot
 cp Resources/Info.plist "$APP/Contents/Info.plist"
-# Info.plist is shared with Snapmark.xcodeproj, where Xcode fills these in from build settings.
-for PAIR in CFBundleExecutable=Snapmark CFBundleIdentifier=local.snapmark CFBundleShortVersionString=1.0 CFBundleVersion=1; do
+# Info.plist is shared with Inkshot.xcodeproj, where Xcode fills these in from build settings.
+for PAIR in CFBundleExecutable=Inkshot CFBundleIdentifier=local.inkshot CFBundleShortVersionString=1.0 CFBundleVersion=1; do
 	/usr/libexec/PlistBuddy -c "Set :${PAIR%%=*} ${PAIR#*=}" "$APP/Contents/Info.plist"
 done
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 # Sandboxed like the App Store build, so both behave the same.
-codesign --force --sign - --entitlements Resources/Snapmark.entitlements "$APP"
+codesign --force --sign - --entitlements Resources/Inkshot.entitlements "$APP"
 
 echo "Built $APP"

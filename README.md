@@ -1,4 +1,4 @@
-# Snapmark
+# Inkshot
 
 A small macOS menu bar screenshot tool: drag to select an area, then draw on it with a marker,
 add arrows, boxes and step numbers, blur out parts of it, and add resizable text in any installed font.
@@ -9,25 +9,25 @@ Needs macOS 14 or later and the Xcode Command Line Tools (no Xcode). The app is 
 runs on Apple silicon and Intel Macs.
 
 ```bash
-./build.sh                 # builds build/Snapmark.app
-open build/Snapmark.app    # or copy it to ~/Applications first
+./build.sh                 # builds build/Inkshot.app
+open build/Inkshot.app    # or copy it to ~/Applications first
 ```
 
-The first capture asks for Screen Recording permission. Turn Snapmark on in System Settings >
+The first capture asks for Screen Recording permission. Turn Inkshot on in System Settings >
 Privacy & Security > Screen & System Audio Recording, then quit and reopen it. The app is signed
 ad hoc, so each rebuild counts as a new app: remove the old entry and allow it again.
 
-The app runs in the App Sandbox (`Resources/Snapmark.entitlements`), as the Mac App Store
+The app runs in the App Sandbox (`Resources/Inkshot.entitlements`), as the Mac App Store
 requires, so this build behaves like the store one.
 
 ### Sharing it: Mac App Store or direct download
 
-`Snapmark.xcodeproj` builds the same sources, signed with an Apple Developer account. It needs
+`Inkshot.xcodeproj` builds the same sources, signed with an Apple Developer account. It needs
 Xcode, signed in to the account (Xcode > Settings > Accounts).
 
 1. Create `Signing.local.xcconfig` next to `Signing.xcconfig` with the app's bundle ID and the
    account's team ID (see the comment in `Signing.xcconfig`). It is not kept in git.
-2. Open `Snapmark.xcodeproj` and choose Product > Archive.
+2. Open `Inkshot.xcodeproj` and choose Product > Archive.
 3. In the Organizer, choose Distribute App, then:
    - **App Store Connect** to upload to the Mac App Store. The app record must exist in App
      Store Connect first, with the same bundle ID.
@@ -37,13 +37,13 @@ Xcode, signed in to the account (Xcode > Settings > Accounts).
 Xcode creates the certificates and provisioning profile it needs. Raise the build number
 (`CURRENT_PROJECT_VERSION` in the target's build settings) for every upload.
 
-Without the Xcode window, `Scripts/package-appstore.sh` builds `build/Snapmark.pkg`, signed for
+Without the Xcode window, `Scripts/package-appstore.sh` builds `build/Inkshot.pkg`, signed for
 the store, to upload with the Transporter app. It needs an Apple Distribution and a Mac Installer
 Distribution certificate in the keychain, and a Mac App Store provisioning profile for the app's
 bundle ID:
 
 ```bash
-BUNDLE_ID=com.example.snapmark TEAM_ID=ABCDE12345 PROFILE=~/Downloads/Snapmark.provisionprofile Scripts/package-appstore.sh
+BUNDLE_ID=com.example.inkshot TEAM_ID=ABCDE12345 PROFILE=~/Downloads/Inkshot.provisionprofile Scripts/package-appstore.sh
 ```
 
 Add `VERSION=1.1` to set the version shown in the store, and `BUILD_NUMBER=2` (it must go up
@@ -117,15 +117,15 @@ Exports keep the captured pixels unchanged, at the screen's full resolution, wha
 
 ## If something goes wrong
 
-Snapmark writes each step of a capture to `Library/Logs/Snapmark.log` inside its sandbox
-container (`~/Library/Containers/local.snapmark/Data/` for a local build, the store bundle ID
-in place of `local.snapmark` for the store one). It records steps, sizes
+Inkshot writes each step of a capture to `Library/Logs/Inkshot.log` inside its sandbox
+container (`~/Library/Containers/local.inkshot/Data/` for a local build, the store bundle ID
+in place of `local.inkshot` for the store one). It records steps, sizes
 and errors only, never what is on the screen or the text read from it. If the app
 quits by itself, macOS keeps a crash report in `~/Library/Logs/DiagnosticReports`, in a file
-whose name starts with `Snapmark`.
+whose name starts with `Inkshot`.
 
-Dragging the picture out writes a PNG to a temporary folder (`Snapmark-drag` in the user's
-temporary directory) for the other app to pick up. Snapmark empties it on launch and on quit.
+Dragging the picture out writes a PNG to a temporary folder (`Inkshot-drag` in the user's
+temporary directory) for the other app to pick up. Inkshot empties it on launch and on quit.
 
 ## Icon
 

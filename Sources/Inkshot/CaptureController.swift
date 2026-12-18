@@ -63,7 +63,7 @@ final class CaptureController {
 			}
 			guard !shots.isEmpty else {
 				Log.write("capture failed: no screen could be captured")
-				showAlert("Snapmark could not capture the screen", "No display could be captured. The log is at \(Log.url.path).")
+				showAlert("Inkshot could not capture the screen", "No display could be captured. The log is at \(Log.url.path).")
 				return
 			}
 			if mode == .fullScreen {
@@ -77,12 +77,12 @@ final class CaptureController {
 		}
 		catch {
 			Log.write("capture failed: \(error)")
-			showAlert("Snapmark could not capture the screen", "\(error.localizedDescription)\n\nThe log is at \(Log.url.path).")
+			showAlert("Inkshot could not capture the screen", "\(error.localizedDescription)\n\nThe log is at \(Log.url.path).")
 		}
 	}
 
 	/// Frames of the normal windows on screen, frontmost first, in global display coordinates
-	/// (points, measured from the top left of the main screen). Snapmark's own are left out,
+	/// (points, measured from the top left of the main screen). Inkshot's own are left out,
 	/// as they are left out of the capture.
 	static func windowFrames() -> [CGRect] {
 		let options: CGWindowListOption = [.optionOnScreenOnly, .excludeDesktopElements]
@@ -155,7 +155,7 @@ final class CaptureController {
 			width: selection.width * sx, height: selection.height * sy).integral
 		guard let cropped = image.cropping(to: pixels) else {
 			Log.write("crop failed: \(pixels) of \(image.width)x\(image.height)")
-			showAlert("Snapmark could not crop the selection", "The log is at \(Log.url.path).")
+			showAlert("Inkshot could not crop the selection", "The log is at \(Log.url.path).")
 			return
 		}
 		openEditor(image: cropped, pointSize: CGSize(width: CGFloat(cropped.width) / sx, height: CGFloat(cropped.height) / sy))
@@ -198,8 +198,8 @@ final class CaptureController {
 
 	private func showPermissionAlert() {
 		let alert = NSAlert()
-		alert.messageText = "Snapmark needs Screen Recording permission"
-		alert.informativeText = "Turn on Snapmark in System Settings > Privacy & Security > Screen & System Audio Recording, then quit and reopen Snapmark."
+		alert.messageText = "Inkshot needs Screen Recording permission"
+		alert.informativeText = "Turn on Inkshot in System Settings > Privacy & Security > Screen & System Audio Recording, then quit and reopen Inkshot."
 		alert.addButton(withTitle: "Open System Settings")
 		alert.addButton(withTitle: "Cancel")
 		if runFloating(alert) == .alertFirstButtonReturn,
@@ -406,7 +406,7 @@ final class SelectionView: NSView {
 		}
 	}
 
-	/// Right-click cancels too: Esc only arrives when Snapmark is the active app.
+	/// Right-click cancels too: Esc only arrives when Inkshot is the active app.
 	override func rightMouseDown(with event: NSEvent) {
 		done(nil)
 	}

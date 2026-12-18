@@ -12,9 +12,9 @@ enum FileName {
 
 /// Temporary PNG files behind drags of the image out of the editor. Other apps take a
 /// dropped file far more widely than dropped image data, so each drag writes one.
-/// The folder is emptied when Snapmark starts and when it quits.
+/// The folder is emptied when Inkshot starts and when it quits.
 enum DragOut {
-	static let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Snapmark-drag", isDirectory: true)
+	static let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Inkshot-drag", isDirectory: true)
 
 	/// Each drag gets its own subfolder, so a later drag never overwrites a file an app is still reading.
 	static func write(_ png: Data) -> URL? {

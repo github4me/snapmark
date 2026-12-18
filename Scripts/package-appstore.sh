@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds build/Snapmark.pkg, signed for the Mac App Store and ready to upload with Transporter.
+# Builds build/Inkshot.pkg, signed for the Mac App Store and ready to upload with Transporter.
 #
 # Needs, from the Apple Developer account that will publish the app:
 #   - an "Apple Distribution" certificate and a "Mac Installer Distribution" certificate
@@ -7,7 +7,7 @@
 #   - an App ID for the bundle ID, and a Mac App Store provisioning profile for it.
 #
 # Usage:
-#   BUNDLE_ID=com.example.snapmark TEAM_ID=ABCDE12345 PROFILE=~/Downloads/Snapmark.provisionprofile \
+#   BUNDLE_ID=com.example.inkshot TEAM_ID=ABCDE12345 PROFILE=~/Downloads/Inkshot.provisionprofile \
 #     Scripts/package-appstore.sh
 #
 # Optional: VERSION (shown in the store, default from Info.plist) and BUILD_NUMBER (must go up
@@ -26,11 +26,11 @@ PKG_IDENTITY=${PKG_IDENTITY:-3rd Party Mac Developer Installer}
 ./build.sh
 
 STAGE=build/appstore
-APP=$STAGE/Snapmark.app
-PKG=build/Snapmark.pkg
+APP=$STAGE/Inkshot.app
+PKG=build/Inkshot.pkg
 rm -rf "$STAGE" "$PKG"
 mkdir -p "$STAGE"
-cp -R build/Snapmark.app "$APP"
+cp -R build/Inkshot.app "$APP"
 
 PLIST=$APP/Contents/Info.plist
 /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID" "$PLIST"
@@ -39,8 +39,8 @@ PLIST=$APP/Contents/Info.plist
 cp "$PROFILE" "$APP/Contents/embedded.provisionprofile"
 
 # The store build's entitlements are the sandbox ones plus the two that tie it to the profile.
-ENTITLEMENTS=$STAGE/Snapmark.entitlements
-cp Resources/Snapmark.entitlements "$ENTITLEMENTS"
+ENTITLEMENTS=$STAGE/Inkshot.entitlements
+cp Resources/Inkshot.entitlements "$ENTITLEMENTS"
 /usr/libexec/PlistBuddy -c "Add :com.apple.application-identifier string $TEAM_ID.$BUNDLE_ID" "$ENTITLEMENTS"
 /usr/libexec/PlistBuddy -c "Add :com.apple.developer.team-identifier string $TEAM_ID" "$ENTITLEMENTS"
 
